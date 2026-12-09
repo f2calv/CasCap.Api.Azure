@@ -124,6 +124,12 @@ adjacent [CasCap.Common checkout](https://github.com/f2calv/CasCap.Common). When
 pass `-p:Configuration=Release`; a Debug restore followed by a Release `--no-restore` build does not
 validate the published dependency graph.
 
+The shared dependencies now require the published **CasCap.Common 5.3.0** package set. Code that
+directly uses shared logging types must import `CasCap.Common.Logging`; Azure service and model
+namespaces remain unchanged. The .NET 10 assets retain Microsoft.Extensions 10.x dependencies,
+while .NET 11 assets use the 11.x line. No storage format or HTTP contract changes are introduced
+by this dependency refresh.
+
 The repository has **12 projects: nine packages and three test projects**.
 [Auth tests](src/CasCap.Api.Azure.Auth.Tests/README.md) are offline;
 [CognitiveServices tests](src/CasCap.Api.Azure.CognitiveServices.Tests/README.md) use synthetic offline

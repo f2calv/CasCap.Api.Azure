@@ -19,9 +19,7 @@ public abstract class TestBase : IAsyncDisposable
 
         var connections = _configuration.GetSection(StorageTestConnectionStringsConfig.ConfigurationSectionName)
             .Get<StorageTestConnectionStringsConfig>();
-        var connectionString = connections?.Storage;
-        if (string.IsNullOrWhiteSpace(connectionString))
-            throw new InvalidOperationException("Configure ConnectionStrings:storage for the disposable test emulator.");
+        var connectionString = (connections ?? new StorageTestConnectionStringsConfig()).GetEmulatorConnectionString();
 
         var services = new ServiceCollection()
             .AddSingleton<IConfiguration>(_configuration)

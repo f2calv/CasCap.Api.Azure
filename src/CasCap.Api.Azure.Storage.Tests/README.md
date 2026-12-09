@@ -15,7 +15,8 @@ They are not observed execution results.
 | `AzQueueStorageTests` | 1 | 1 | `Integration` | Enqueue and destructive dequeue |
 | `AzBlobConditionalReadTests` | 6 | 12 | `Blob Conditional Read` | Offline SDK HTTP pipeline: non-provisioning construction, conditional metadata/ranges, revision changes during reading, failures, validation, cancellation and stream ownership |
 | `AzBlobConditionalUploadTests` | 5 | 7 | `Blob Conditional Upload` | Offline SDK HTTP pipeline: `If-None-Match: *`, tier, content type and metadata headers; existing-blob results; propagated failures; metadata reads and missing blobs |
-| **Total** | **24** | **40** | | |
+| `StorageTestConnectionStringsConfigTests` | 2 | 10 | `Test Configuration` | Offline guard rejects account, proxy and endpoint overrides before storage client construction |
+| **Total** | **26** | **50** | | |
 
 These are all the trait categories. There is no Azure Table integration test in this project.
 
@@ -27,10 +28,6 @@ or emulator compatibility. Run only this group from the repository root:
 dotnet test --project .\src\CasCap.Api.Azure.Storage.Tests --configuration Debug --framework net10.0 --filter-class '*AzBlobConditionalReadTests'
 ```
 
-Observed focused Debug result on .NET 10: **12 passed, zero failed/skipped**. The library also built
-for all three target frameworks with zero warnings/errors. No integration or full-suite result is
-claimed.
-
 ## Skipped Tests
 
 No declared skips. Integration tests do **not** skip when Azurite is absent; they fail to connect.
@@ -41,7 +38,9 @@ Use a stable .NET 11 SDK and install runtimes for the target frameworks you sele
 Integration tests read `ConnectionStrings:storage` through the shared `Tests`-environment configuration
 chain: base settings, optional [appsettings.Tests.json](appsettings.Tests.json) and local overrides,
 User Secrets, then environment variables. The test file may be absent when another provider supplies
-the required value. Integration tests require the repository's
+the required value. The fixture accepts only `UseDevelopmentStorage=true` (case-insensitive,
+with an optional trailing semicolon); account strings, proxy and endpoint overrides are rejected
+before constructing clients. Integration tests require the repository's
 [Azurite Compose environment](../../docker-compose.yml).
 
 Start the existing repository Compose definition only when you intend to run integration tests.
@@ -77,7 +76,8 @@ Tests/
 └── Unit/
     ├── AzBlobConditionalReadTests.cs
     ├── AzBlobConditionalUploadTests.cs
-    └── AzStorageHelpersTests.cs
+    ├── AzStorageHelpersTests.cs
+    └── StorageTestConnectionStringsConfigTests.cs
 ```
 
 `TestBase` builds the configuration and service container. `AzBlobService` and `AzQueueService`
